@@ -16,6 +16,8 @@ Los tests de práctica son comprobaciones introductorias de las lecturas. La nue
 - [Verificación A](verificacion-a.md) · 14 preguntas.
 - [Verificación B](verificacion-b.md) · 14 preguntas distintas.
 
+[Lectura de repaso tras la verificación](repaso-verificacion.md): explicaciones conectadas de las respuestas de A y B.
+
 ## Tests por tema
 
 - [01. Cómo funciona AWS](test-01.md) · 5 preguntas.

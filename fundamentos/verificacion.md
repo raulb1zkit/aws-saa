@@ -17,6 +17,10 @@ Los casos combinan requisitos, dependencias y alternativas más cercanas que en 
 
 Preguntas y opciones en inglés. Dentro de cada pregunta hay soluciones desplegables independientes en inglés y español. Ambos desplegables revelan la respuesta; déjalos cerrados hasta acabar los dos tests. No se guardan respuestas ni puntuaciones.
 
+## Después de corregir los tests
+
+[Leer el repaso razonado de las respuestas A y B](repaso-verificacion.md): conexiones entre las 28 preguntas y refuerzo de archivos frente a objetos, KMS, eventos y workflows, y permisos de listado y lectura en S3.
+
 ## Criterio propuesto para avanzar
 
 **Al menos 12/14 en cada test**, más repasar cada error y cada acierto con dudas. Las preguntas de respuesta múltiple solo cuentan si la selección completa es correcta. Antes de avanzar debes poder explicar el razonamiento corregido y por qué fallan las otras opciones.
