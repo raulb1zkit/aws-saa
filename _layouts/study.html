@@ -3,31 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcf8">
   <meta name="description" content="{{ site.description | escape }}">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
-  <link rel="stylesheet" href="{{ '/assets/study.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/study.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/assets/study.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#lectura">Ir a la lectura</a>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">AWS<span>SAA</span></a>
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="AWS SAA · Inicio">
+        <span class="brand-mark" aria-hidden="true">aws</span>
+        <span class="brand-copy">
+          <span class="brand-name">Solutions Architect</span>
+          <span class="brand-subtitle">SAA-C03 · Guía de estudio</span>
+        </span>
+      </a>
       <div class="header-links">
-        <a class="test-link" href="{{ '/fundamentos/tests.html' | relative_url }}"{% if page.url == '/fundamentos/tests.html' %} aria-current="page"{% endif %}>Tests 1–7</a>
-        <a class="source-link" href="https://github.com/raulb1zkit/aws-saa">GitHub</a>
+        <a class="source-link" href="https://github.com/raulb1zkit/aws-saa">GitHub ↗</a>
+        <a class="test-link" href="{{ '/fundamentos/tests.html' | relative_url }}"{% if page.url == '/fundamentos/tests.html' %} aria-current="page"{% endif %}>Tests 1–7 <span aria-hidden="true">&nbsp;→</span></a>
       </div>
     </div>
   </header>
   <div class="shell">
-    <aside class="sidebar">
+    <aside class="sidebar" aria-label="Temario y práctica">
+      <p class="course-label">Tu espacio de estudio</p>
       {% include study-menu.html %}
+      <p class="sidebar-note">Lee, comprende y pon a prueba lo aprendido.</p>
     </aside>
     <details class="compact-menu">
-      <summary>Menú de lecturas</summary>
+      <summary>Explorar el temario y los tests</summary>
       {% include study-menu.html %}
     </details>
     <main id="lectura" class="reading" tabindex="-1">
-      {{ content }}
+      <div class="page-context">
+        <div class="breadcrumb">
+          <a href="{{ '/' | relative_url }}">Guía de estudio</a>
+          {% if page.url != '/' and page.url != '/index.html' %}<span aria-hidden="true">/</span><span>Fundamentos</span>{% endif %}
+        </div>
+        <span class="page-badge">{% if page.quiz_lessons or page.verification_round %}Práctica{% elsif page.study_order %}Lectura {{ page.study_order | prepend: '0' | slice: -2, 2 }}{% else %}AWS SAA{% endif %}</span>
+      </div>
+      <article class="prose">
+        <div class="reading-tools" hidden>
+          <span class="reading-label">Tamaño del texto</span>
+          <div class="font-controls" role="group" aria-label="Ajustar tamaño del texto">
+            <button type="button" data-font-change="-1" aria-label="Reducir tamaño del texto">A−</button>
+            <button type="button" data-font-change="1" aria-label="Aumentar tamaño del texto">A+</button>
+          </div>
+        </div>
+        {{ content }}
+      </article>
+      <footer class="page-footer">
+        <span>AWS SAA · Apuntes y práctica</span>
+        <a href="#lectura">Volver arriba ↑</a>
+        <a href="https://github.com/raulb1zkit/aws-saa">Ver en GitHub ↗</a>
+      </footer>
     </main>
   </div>
 </body>
