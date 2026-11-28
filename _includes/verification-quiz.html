@@ -1,0 +1,27 @@
+{% assign questions = site.data.fundamentals_verification[page.verification_round] %}
+{% for question in questions %}
+  {% assign lesson = site.data.fundamentals | where: 'id', question.lesson | first %}
+  {% assign reading_url = lesson.reading | replace: '.md', '.html' | prepend: '/fundamentos/' %}
+<details class="quiz-question" id="{{ question.id | downcase }}">
+  <summary>Question {{ question.id | escape }}</summary>
+  <div class="quiz-body">
+    <p>{{ question.prompt | escape }}</p>
+    <ul class="quiz-options">
+      {% assign letters = 'A,B,C,D,E' | split: ',' %}
+      {% for option in question.options %}
+      <li><strong>{{ letters[forloop.index0] }}.</strong> {{ option | escape }}</li>
+      {% endfor %}
+    </ul>
+    <details class="quiz-answer" lang="en">
+      <summary>Show answer and explanation in English</summary>
+      <p><strong>Correct answer: {{ question.answer | escape }}.</strong> {{ question.en | escape }}</p>
+      <p><a href="{{ reading_url | relative_url }}">Review lesson {{ lesson.id | prepend: '0' | slice: -2, 2 }}</a></p>
+    </details>
+    <details class="quiz-answer" lang="es">
+      <summary>Ver respuesta y explicación en español</summary>
+      <p><strong>Respuesta correcta: {{ question.answer | replace: ' and ', ' y ' | escape }}.</strong> {{ question.es | escape }}</p>
+      <p><a href="{{ reading_url | relative_url }}">Repasar el tema {{ lesson.id | prepend: '0' | slice: -2, 2 }}</a></p>
+    </details>
+  </div>
+</details>
+{% endfor %}

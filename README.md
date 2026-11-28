@@ -8,6 +8,8 @@ Preparación para el **SAA-C03 en inglés**, con el 18–24 de enero de 2027 com
 
 ## Empieza por Fundamentos de AWS
 
+[Verificación de Fundamentos A y B](fundamentos/verificacion.md): 28 preguntas nuevas para aplicar lo aprendido antes de pasar a S3 y almacenamiento. Haz los dos tests sin consultar soluciones y revisaremos tus respuestas y dudas.
+
 [Tests de todos los Fundamentos](fundamentos/tests.md): un test por tema y un [repaso completo 1–7](fundamentos/test-01-07.md) de 39 preguntas. Preguntas y opciones en inglés, con soluciones desplegables en inglés y explicaciones en español dentro de cada pregunta. También se conserva el [test original 1–5](fundamentos/test-01-05.md).
 
 Los tiempos son estimaciones de primera lectura y admiten pausas. Puedes leer los documentos desde el móvil o cualquier visor de Markdown. Las fuentes son para contrastar y ampliar, y los ejemplos incluyen el contexto necesario en el propio texto.

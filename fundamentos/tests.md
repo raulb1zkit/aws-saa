@@ -7,7 +7,14 @@ permalink: /fundamentos/tests.html
 
 Practica los siete temas con preguntas y opciones en inglés. Cada pregunta está colapsada y contiene dos desplegables independientes: **solución y explicación en inglés** y **respuesta y explicación en español**. Abre la explicación después de elegir tu respuesta.
 
-Son comprobaciones de comprensión de las lecturas, de nivel introductorio. No son simulacros de dificultad equivalente al examen. La puntuación se cuenta a mano y no se guarda.
+Los tests de práctica son comprobaciones introductorias de las lecturas. La nueva verificación usa escenarios de aplicación. Ninguno es un simulacro de dificultad equivalente al examen. La puntuación se cuenta a mano y no se guarda.
+
+## Verificar antes de avanzar
+
+[Verificación de Fundamentos A y B](verificacion.md): **28 preguntas nuevas**, mezcladas entre los siete temas y diferentes de las de práctica. Haz ambos tests sin mirar soluciones y envía tus respuestas y dudas para revisar el razonamiento antes de pasar a S3 y almacenamiento.
+
+- [Verificación A](verificacion-a.md) · 14 preguntas.
+- [Verificación B](verificacion-b.md) · 14 preguntas distintas.
 
 ## Tests por tema
 

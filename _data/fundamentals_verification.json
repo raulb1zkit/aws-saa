@@ -1,0 +1,401 @@
+{
+  "A": [
+    {
+      "lesson": 2,
+      "prompt": "An order service has web servers in two AZs behind a load balancer. Both use a database deployed only in AZ A. The requirement is to keep accepting orders if either AZ fails. What is the main gap? Choose ONE.",
+      "options": [
+        "The web layer needs a third server in AZ A before the database can fail over.",
+        "The load balancer should use DNS instead of health checks.",
+        "The database dependency needs a tested cross-AZ failover design and surviving capacity.",
+        "The web servers must use different AWS accounts to survive any AZ failure."
+      ],
+      "answer": "C",
+      "en": "The critical path includes the database. Web redundancy alone cannot keep orders working when the only database AZ fails. Another server in that AZ does not remove the dependency; separate accounts do not themselves provide failover.",
+      "es": "La ruta crítica incluye la base de datos. Si solo existe en A, perder A impide registrar pedidos aunque sobreviva la web en B. Hace falta un diseño de datos con failover entre zonas, reconexión y capacidad suficiente. Más servidores en A o separar cuentas no resuelve por sí solo ese fallo.",
+      "id": "A01"
+    },
+    {
+      "lesson": 4,
+      "prompt": "A GitHub Actions deployment must obtain temporary AWS credentials only for a specific repository and deployment branch. Which TWO controls belong in the design? Choose TWO.",
+      "options": [
+        "OIDC federation with a role trust policy restricted to the intended repository and branch.",
+        "A role permissions policy limited to the deployment actions and resources required.",
+        "A role trust policy that accepts every repository, paired with a shorter session lifetime.",
+        "A permissions policy that names the branch but allows every principal to assume the role.",
+        "An IAM user access key stored in the repository instead of temporary sessions."
+      ],
+      "answer": "A and B",
+      "en": "Trust restrictions determine which workload can obtain a role session. Permissions determine what that session may deploy. Short lifetimes do not repair overly broad trust, and an identity permissions policy is not a replacement for the role trust policy.",
+      "es": "La confianza OIDC limita quién entra en el rol: repositorio y rama o entorno autorizados. Los permisos limitan lo que puede desplegar la sesión. Una caducidad corta no corrige una confianza abierta; tampoco basta poner restricciones en permisos si otros repositorios pueden asumir el rol.",
+      "id": "A02"
+    },
+    {
+      "lesson": 1,
+      "prompt": "An incident ticket contains arn:aws:ec2:eu-west-1:444455556666:instance/i-0123456789abcdef0. What can you determine from this ARN alone? Choose ONE.",
+      "options": [
+        "The instance owner’s IAM username and its current permissions.",
+        "The instance’s exact AZ and public IP address.",
+        "The instance’s current health and whether it is running.",
+        "The resource type, AWS account ID and Region identifying the instance."
+      ],
+      "answer": "D",
+      "en": "The ARN identifies an EC2 instance in account 444455556666 and Region eu-west-1. It does not encode the caller, AZ, IP address or current runtime state.",
+      "es": "El ARN identifica una instancia EC2 de la cuenta 444455556666 en eu-west-1. No describe quién está haciendo la petición, sus permisos, la AZ, la IP ni si la máquina sigue encendida. Identificar el recurso y consultar su estado son operaciones distintas.",
+      "id": "A03"
+    },
+    {
+      "lesson": 5,
+      "prompt": "Every order event must reach both a billing worker and an email worker. Each team needs its own backlog and may be offline independently. Which design best matches? Choose ONE.",
+      "options": [
+        "One SQS queue with both workers competing for its messages.",
+        "An SNS topic with a separate subscribed SQS queue for each team.",
+        "One SQS queue that billing deletes messages from before email polls it.",
+        "A CloudWatch alarm used as the persistent backlog for both workers."
+      ],
+      "answer": "B",
+      "en": "SNS fans the event out to two queues, each retaining work for its own consumer. Consumers of a single queue compete for work rather than each obtaining an independent copy. Consumers must still account for their delivery semantics.",
+      "es": "SNS distribuye el evento a dos colas; cada equipo conserva y consume su propio trabajo aunque el otro se detenga. En una sola cola los workers compiten por mensajes: no garantiza una copia independiente para cada equipo. Cada consumidor sigue necesitando manejar posibles reentregas.",
+      "id": "A04"
+    },
+    {
+      "lesson": 6,
+      "prompt": "A service fails at 14:00. Its latest recoverable data is from 13:56, and customers can use it again at 14:42. The targets are RPO 5 minutes and RTO 30 minutes. What is the result? Choose ONE.",
+      "options": [
+        "RPO is met; RTO is missed by 12 minutes.",
+        "RTO is met; RPO is missed by 12 minutes.",
+        "Both are met because the backup is less than five minutes old.",
+        "Neither is met because the recovery lasted more than five minutes."
+      ],
+      "answer": "A",
+      "en": "Data loss is measured from 13:56 to 14:00: four minutes, within RPO. Interruption lasts 42 minutes, exceeding the 30-minute RTO by 12 minutes. A recent backup alone does not establish fast recovery.",
+      "es": "El retroceso de datos es de cuatro minutos, así que cumple RPO 5. La interrupción es de 42 minutos, doce más que RTO 30. No confundas antigüedad del punto recuperable con tiempo necesario para volver a prestar servicio.",
+      "id": "A05"
+    },
+    {
+      "lesson": 3,
+      "prompt": "A requirement says sensitive traffic must be encrypted from the browser to the application targets. A load balancer accepts HTTPS, terminates TLS and forwards HTTP to EC2. What is missing? Choose ONE.",
+      "options": [
+        "Encrypting only the EC2 disk, because it also protects the HTTP connection.",
+        "A second TLS certificate in the browser, without changing target traffic.",
+        "An encrypted connection on the load balancer-to-target hop, with appropriate TLS configuration.",
+        "A more restrictive IAM policy, which encrypts permitted HTTP requests."
+      ],
+      "answer": "C",
+      "en": "The browser-to-load-balancer hop is encrypted, but HTTP to the targets is not. Encryption at rest and authorization do not encrypt that network hop. Each required segment must meet the transport requirement.",
+      "es": "TLS termina en el balanceador: el tramo siguiente usa HTTP y queda sin cifrar. Hay que configurar también cifrado en ese salto. Cifrar discos protege datos guardados e IAM controla autorización; ninguno cifra esa conexión HTTP.",
+      "id": "A06"
+    },
+    {
+      "lesson": 7,
+      "prompt": "Two proposals use identical EC2 capacity. Proposal X also needs a NAT gateway, a load balancer and long-retained logs; proposal Y has different supporting resources. How should their estimated costs be compared? Choose ONE.",
+      "options": [
+        "Compare EC2 prices only, because supporting resources are included in the instance price.",
+        "Include each complete design’s required resources, storage, requests, traffic and retention assumptions.",
+        "Compare only resources tagged Compute and disregard untagged dependencies.",
+        "Choose whichever design has fewer AWS service names in its diagram."
+      ],
+      "answer": "B",
+      "en": "Total architecture cost includes supporting services and usage, not just the compute line. Tags help attribute costs but do not remove charges; service count is not a pricing model.",
+      "es": "El coste total incluye dependencias, almacenamiento, peticiones, transferencia y retención. NAT, balanceadores y logs pueden tener cargos propios. Contar nombres o mirar solo EC2 no compara el coste de dos diseños que funcionan completos.",
+      "id": "A07"
+    },
+    {
+      "lesson": 5,
+      "prompt": "An unchanged Linux application uses a shared NFS mount from several EC2 clients. A proposal replaces the mount with S3 and changes no application code. Which assessment is most accurate? Choose ONE.",
+      "options": [
+        "The replacement is transparent because S3 keys have slash-separated prefixes.",
+        "EBS attached across AZs is the appropriate shared NFS replacement.",
+        "ECR provides the required shared filesystem because the application is packaged in a container.",
+        "The interface requirement points to EFS; an object API is not a drop-in NFS interface."
+      ],
+      "answer": "D",
+      "en": "EFS provides the NFS filesystem interface the application requires. S3 prefixes do not supply filesystem semantics. EBS is block storage with AZ-bound attachment, and ECR stores container images.",
+      "es": "La restricción decisiva es la interfaz NFS sin cambiar código. EFS ofrece un sistema de archivos compatible; S3 se usa mediante una API de objetos y los prefijos no lo convierten en NFS. EBS son bloques y ECR almacena imágenes de contenedor.",
+      "id": "A08"
+    },
+    {
+      "lesson": 1,
+      "prompt": "A lab tags resources Environment=training and wants spending grouped by that value. An engineer also assumes the tag itself creates a separate account boundary. Which statement is correct? Choose ONE.",
+      "options": [
+        "The tag automatically creates both a billing account and an isolated IAM namespace.",
+        "Tags can support cost attribution when configured, but the tag alone creates no separate account boundary.",
+        "A CLI profile named training creates the boundary that the tag lacks.",
+        "A resource tag changes the AWS account ID embedded in the resource ARN."
+      ],
+      "answer": "B",
+      "en": "Tags organize compatible resources and can support allocation when the cost allocation tag is enabled. Accounts provide the administrative boundary. A profile selects configuration; neither it nor a tag creates an account.",
+      "es": "La etiqueta puede ayudar a atribuir costes si se habilita para ello. No crea otra cuenta ni cambia el ID de cuenta del recurso. Un perfil de CLI reúne configuración de acceso, pero tampoco es un límite administrativo de recursos.",
+      "id": "A09"
+    },
+    {
+      "lesson": 6,
+      "prompt": "Report generation uses SQL joins in PostgreSQL. Requests arrive in bursts, users can wait for results, and the database is already the measured bottleneck. Which response best fits? Choose ONE.",
+      "options": [
+        "Keep synchronous requests and add unlimited web servers without measuring database load.",
+        "Replace PostgreSQL with a key-value database while preserving every SQL query unchanged.",
+        "Enqueue jobs and bound worker concurrency to protect the relational database; measure wait and completion rates.",
+        "Return 202 immediately and assume that this guarantees the report delivery-time target."
+      ],
+      "answer": "C",
+      "en": "The SQL requirement and measured bottleneck constrain the choice. A queue absorbs bursts and bounded consumers control database pressure. Queue waiting time and completed reports still need measurement; acknowledgement alone does not prove timely completion.",
+      "es": "El requisito SQL y el cuello de botella medido mandan. La cola absorbe el pico y limitar workers evita aumentar sin control la presión sobre PostgreSQL. Hay que medir espera y throughput: responder 202 rápido no garantiza entregar cada informe a tiempo.",
+      "id": "A10"
+    },
+    {
+      "lesson": 2,
+      "prompt": "Two AWS accounts must coordinate resources in the same physical AZ. Their console names both show eu-west-1a. What is the reliable identifier to compare? Choose ONE.",
+      "options": [
+        "The AZ IDs returned for those zones.",
+        "The identical a suffix alone.",
+        "The AWS account aliases.",
+        "The Region name alone, because all its AZs are the same physical location."
+      ],
+      "answer": "A",
+      "en": "AZ IDs identify physical zones consistently across accounts. Visible AZ names can have different mappings, so matching the name alone is insufficient. Sharing a Region does not mean sharing one AZ.",
+      "es": "Compara los AZ IDs. Los nombres visibles pueden mapear a distintas zonas físicas según la cuenta y su contexto de creación. Compartir región o la letra a no basta para demostrar que ambas configuraciones apuntan a la misma AZ.",
+      "id": "A11"
+    },
+    {
+      "lesson": 7,
+      "prompt": "A local AWS emulator successfully processes an application’s S3 and SQS requests. The team now claims its production IAM and VPC routing are validated. Which conclusion follows from the test? Choose ONE.",
+      "options": [
+        "Both are validated because the emulator uses AWS-style API names.",
+        "IAM is validated, but only billing requires real AWS.",
+        "VPC routing is validated if both emulator containers share a Docker network.",
+        "Only the supported local flow is demonstrated; real AWS authorization and connectivity need their own verification."
+      ],
+      "answer": "D",
+      "en": "API-compatible local behavior is evidence about that implementation and supported flow. It does not establish equivalence of IAM evaluation, VPC routing or billing behavior in AWS.",
+      "es": "El resultado demuestra el flujo local que implementa el emulador. No demuestra que AWS evalúe igual esas políticas ni que las rutas, NACL o NAT reales funcionen. Usar los mismos nombres de API o una red local de contenedores no sustituye esa comprobación.",
+      "id": "A12"
+    },
+    {
+      "lesson": 3,
+      "prompt": "A recovery team can read an intact encrypted backup, but its recovery role cannot use the customer-managed KMS key needed to restore it. Which TWO changes address the recovery gap? Choose TWO.",
+      "options": [
+        "Preserve the required key’s availability throughout the backup recovery lifecycle.",
+        "Make the backup publicly readable to bypass encryption.",
+        "Configure the recovery principal’s required key access and test restoration with that principal.",
+        "Increase the number of backup copies without checking their encryption dependency.",
+        "Assume storage read permission automatically grants all necessary KMS permissions."
+      ],
+      "answer": "A and C",
+      "en": "Usable recovery depends on both the backup and its key, including authorization for the restoring principal. Public access cannot bypass encryption, and extra copies using an unusable key do not repair the gap.",
+      "es": "Una copia intacta no basta si la clave no está disponible o el rol no puede usarla. Conserva la clave necesaria y verifica los permisos del principal que restaurará, haciendo una prueba con él. Más copias con la misma dependencia rota no resuelven el problema.",
+      "id": "A13"
+    },
+    {
+      "lesson": 4,
+      "prompt": "S3 should invoke a Lambda function when a file arrives. The function then writes results to a different bucket. Which TWO authorizations serve these separate operations? Choose TWO.",
+      "options": [
+        "Grant S3 invocation permission only in the function’s execution role.",
+        "Allow the intended S3 invocation in the function’s resource-based policy.",
+        "Use the bucket notification configuration alone as permission for all AWS actions.",
+        "Give the function’s execution role the required result-bucket write permissions.",
+        "Give the invoking S3 service the function’s execution-role credentials."
+      ],
+      "answer": "B and D",
+      "en": "Invocation is authorized on the function’s resource policy. AWS API calls made by the running function use its execution-role permissions. Configuring an event source does not itself grant every downstream action.",
+      "es": "Son dos saltos distintos. S3 invoca la función mediante autorización en la política del recurso Lambda; el código ejecutado usa su execution role para escribir resultados. La configuración del evento no concede por sí sola todos los permisos de la función ni hay que entregar sus credenciales a S3.",
+      "id": "A14"
+    }
+  ],
+  "B": [
+    {
+      "lesson": 5,
+      "prompt": "Order events contain a type field. Only matching types should start a process that validates an order, charges it, and branches on failure with defined retries. Which pairing best separates these jobs? Choose ONE.",
+      "options": [
+        "SQS for field-based event-bus rules; SNS for the multi-step workflow state.",
+        "CloudWatch metrics for event routing; CloudTrail for retry orchestration.",
+        "Step Functions for DNS routing; EventBridge for storing relational transactions.",
+        "EventBridge for event rules and routing; Step Functions for the explicit workflow."
+      ],
+      "answer": "D",
+      "en": "EventBridge routes matching events to targets. Step Functions represents ordered steps, branching, retries and error handling. A queue or notification topic alone does not describe that explicit workflow.",
+      "es": "EventBridge aplica reglas al evento y lo dirige al destino. Step Functions modela pasos, decisiones, reintentos y errores del proceso. Una cola o un topic no describe por sí solo toda esa orquestación; CloudWatch y CloudTrail cubren observación y auditoría.",
+      "id": "B01"
+    },
+    {
+      "lesson": 3,
+      "prompt": "A Lambda function is deployed using a container image. A library in that image needs a security update. The team assumes AWS will replace the deployed image contents automatically. What should it do? Choose ONE.",
+      "options": [
+        "Update the image’s dependencies, rebuild it and redeploy the function with the corrected image.",
+        "Patch the Lambda physical host through SSH.",
+        "Change only the function’s execution-role permissions.",
+        "Wait for a managed runtime update to rewrite the application’s container image."
+      ],
+      "answer": "A",
+      "en": "The customer maintains dependencies packaged into its container image and must deploy updates. Managed execution infrastructure does not transfer ownership of that image or its application libraries to AWS.",
+      "es": "Con imagen de contenedor, el equipo incorpora las actualizaciones a su imagen y redespliega. AWS opera la infraestructura de ejecución, pero no reescribe automáticamente tus librerías empaquetadas. Cambiar IAM no corrige el contenido vulnerable.",
+      "id": "B02"
+    },
+    {
+      "lesson": 2,
+      "prompt": "A project requires all stored customer data, including backups and logs, to remain within approved Regions. A developer selects a Region solely because it is closest to most users. What must be checked before accepting the design? Choose ONE.",
+      "options": [
+        "Only whether the primary database is in the selected Region; supporting copies are exempt.",
+        "Whether the primary storage and every relevant copy, backup and log destination satisfy the location restriction.",
+        "Only whether the public DNS service is global.",
+        "Whether tags name an approved Region, regardless of actual resource locations."
+      ],
+      "answer": "B",
+      "en": "Residency is a design constraint covering the specified data and copies. Low latency does not override it. DNS scope and tags do not establish the actual storage locations.",
+      "es": "La restricción incluye explícitamente datos, copias y logs. Debes comprobar sus destinos reales antes de optimizar latencia. Una etiqueta no cambia dónde se guardan, y que DNS sea global no demuestra el cumplimiento de almacenamiento.",
+      "id": "B03"
+    },
+    {
+      "lesson": 7,
+      "prompt": "During lab cleanup, an engineer terminates all EC2 instances. New instances immediately appear because an Auto Scaling group still wants two running instances. What should happen next? Choose ONE.",
+      "options": [
+        "Keep terminating replacements until the group eventually stops.",
+        "Delete only the local SSH key so the group cannot launch instances.",
+        "Disable or remove the lab’s capacity-recreating configuration as appropriate, then clean up and verify remaining dependencies.",
+        "Leave the group and stop checking billing because the original instances are gone."
+      ],
+      "answer": "C",
+      "en": "Cleanup must account for controllers that recreate resources. Adjust or remove the lab Auto Scaling configuration before completing dependent cleanup, then verify remaining storage, network and other resources.",
+      "es": "El grupo intenta mantener su capacidad deseada y recrea las máquinas. La limpieza debe incluir esa configuración antes de dar el laboratorio por cerrado. Después revisa las dependencias restantes y el consumo reflejado; borrar la clave local no detiene Auto Scaling.",
+      "id": "B04"
+    },
+    {
+      "lesson": 4,
+      "prompt": "A role session has valid temporary credentials. It requests a private S3 object. No applicable identity or resource policy allows GetObject, and no explicit Deny exists. What should you expect? Choose ONE.",
+      "options": [
+        "The request succeeds because temporary credentials imply full access.",
+        "The request is implicitly denied because authentication does not supply the missing authorization.",
+        "The request succeeds because the absence of an explicit Deny is an Allow.",
+        "The request succeeds when issued by the SDK but fails in the console."
+      ],
+      "answer": "B",
+      "en": "Valid credentials establish identity. A private-resource request still needs applicable authorization. IAM starts from implicit deny; neither temporary credentials nor SDK usage supplies an absent permission.",
+      "es": "Autenticación identifica al llamante; autorización permite una acción concreta. Sin un Allow aplicable para ese objeto, se mantiene implicit deny. No hace falta un Deny explícito para denegar, ni el SDK añade permisos que falten.",
+      "id": "B05"
+    },
+    {
+      "lesson": 6,
+      "prompt": "An application requires automatic database failover. Option X includes a documented manual read-replica promotion. Option Y provides automatic failover but has a higher estimated cost. Which reasoning is correct? Choose ONE.",
+      "options": [
+        "Choose X because a documented manual action is equivalent to automatic failover.",
+        "Choose X because the cheapest option takes priority over the stated requirement.",
+        "Choose either because both contain another database copy.",
+        "Exclude X as described; compare the complete cost of options that meet automatic failover."
+      ],
+      "answer": "D",
+      "en": "A mandatory behavior filters options before cost optimization. A second data copy and a manual procedure do not meet the stated automatic failover requirement. Only compliant designs should enter the final cost comparison.",
+      "es": "El requisito obligatorio elimina opciones antes de comparar precios. Tener otra copia y un procedimiento manual no equivale a failover automático. La opción X queda fuera tal como está descrita; compara el coste completo de las que sí cumplen.",
+      "id": "B06"
+    },
+    {
+      "lesson": 1,
+      "prompt": "A repository now contains a valid CloudFormation template for a queue, but nobody has applied it to an AWS account. What does that establish? Choose ONE.",
+      "options": [
+        "The desired infrastructure is described; a deployment and verification are still needed to establish that the queue exists in the intended account and Region.",
+        "The queue exists because a valid template automatically applies when saved.",
+        "The queue has been created in every Region accessible to the template author.",
+        "The application has permission to use the queue because its definition is in version control."
+      ],
+      "answer": "A",
+      "en": "IaC describes desired infrastructure. Saving a file is not deployment, and deployment is not a substitute for checking the resulting resources and access context.",
+      "es": "El archivo describe el estado deseado. Guardarlo no crea recursos: hay que aplicarlo en un contexto de cuenta, región e identidad y verificar el resultado. Tener la definición tampoco demuestra los permisos de la aplicación.",
+      "id": "B07"
+    },
+    {
+      "lesson": 4,
+      "prompt": "A tool needs only to list S3 keys under reports/; it must not download object contents. Which permission structure matches? Choose ONE.",
+      "options": [
+        "GetObject on the reports/* object ARNs, with no ListBucket permission.",
+        "ListBucket on the reports/* object ARNs, because listing operates on objects.",
+        "ListBucket on the bucket ARN, constrained by an appropriate s3:prefix condition, without granting GetObject.",
+        "GetObject on the bucket ARN, constrained by a tag named reports."
+      ],
+      "answer": "C",
+      "en": "Listing uses ListBucket on the bucket resource; the prefix condition narrows the requested listing. Reading object contents is a separate GetObject permission on object resources.",
+      "es": "ListBucket actúa sobre el ARN del bucket y la condición s3:prefix acota el listado. GetObject permite leer contenido y actúa sobre objetos: no hace falta concederlo para este requisito. Cambiar el ARN por el de objetos no convierte ListBucket en un permiso válido sobre ellos.",
+      "id": "B08"
+    },
+    {
+      "lesson": 7,
+      "prompt": "Measured compute demand contains a stable eligible baseline and short, unpredictable peaks. The team is considering a Savings Plan. What is the most justified approach? Choose ONE.",
+      "options": [
+        "Commit to the highest observed peak because all future demand must remain at that level.",
+        "Evaluate an appropriate commitment against the measured eligible baseline and plan separately for variable demand.",
+        "Commit before checking service eligibility because every AWS charge is eligible compute spend.",
+        "Treat the commitment as a mechanism that makes usage beyond it free."
+      ],
+      "answer": "B",
+      "en": "A commitment should be based on measured demand, eligibility and terms. Peak demand can overstate the stable need. The commitment does not cover every AWS service or make additional usage free.",
+      "es": "El compromiso se evalúa sobre consumo base medido y elegible, revisando condiciones. Un pico no demuestra que necesites ese gasto sostenido. El resto de demanda se planifica aparte; Savings Plans no convierte toda la factura ni el exceso de uso en gratuito.",
+      "id": "B09"
+    },
+    {
+      "lesson": 2,
+      "prompt": "An EC2 workload must be recreated in AZ B after AZ A becomes unavailable. Its original EBS volume belongs to AZ A, but a usable snapshot is available in the Region. Which storage approach fits? Choose ONE.",
+      "options": [
+        "Attach the original AZ A volume directly to an AZ B instance.",
+        "Rename the original volume’s AZ field without creating new storage.",
+        "Use a CloudFront edge location to attach the original volume across AZs.",
+        "Create a volume from the snapshot in AZ B and attach that new volume to the replacement instance there."
+      ],
+      "answer": "D",
+      "en": "EBS attachment is within the same AZ. A snapshot can be used to create replacement storage in another AZ in the Region. The restored data reflects the snapshot point, not necessarily every write before the incident.",
+      "es": "El volumen se conecta a instancias de su misma AZ. Desde el snapshot disponible puedes crear otro volumen en B y conectarlo a la nueva instancia allí. Los datos serán los del punto recuperado: no presupongas que incluye escrituras posteriores a la copia.",
+      "id": "B10"
+    },
+    {
+      "lesson": 3,
+      "prompt": "An application reaches an RDS PostgreSQL endpoint and authenticates to PostgreSQL successfully, but SELECT on a table is rejected for insufficient database privileges. Which area should be reviewed first? Choose ONE.",
+      "options": [
+        "The database user’s grants and permissions on that table.",
+        "The physical data center access policy, because AWS owns all database grants.",
+        "The subnet route, because successful SQL authentication proves no packets arrived.",
+        "Only the application’s S3 bucket policy."
+      ],
+      "answer": "A",
+      "en": "The observed failure is at the logical database authorization layer. Customers manage database users and table privileges in RDS. Successful connection and authentication focus this case away from basic routing.",
+      "es": "La conexión y la autenticación ya han funcionado; el rechazo concreto es por privilegios SQL. En RDS el cliente sigue administrando usuarios lógicos y permisos sobre tablas. La operación gestionada del host no concede automáticamente SELECT.",
+      "id": "B11"
+    },
+    {
+      "lesson": 5,
+      "prompt": "A team wants to audit future S3 GetObject calls. It has only been checking CloudTrail management event history and finds no object-read records. What should it change? Choose ONE.",
+      "options": [
+        "Increase EC2 CPU alarm frequency so it captures S3 object identity.",
+        "Use AWS Config as a complete replacement for object API audit events.",
+        "Configure the relevant CloudTrail S3 data event logging and verify coverage for the intended objects.",
+        "Assume no reads occurred because management event history contains no GetObject entries."
+      ],
+      "answer": "C",
+      "en": "Object reads are data events, not management events in the history being consulted. Configure suitable data event recording before relying on future coverage. Enabling logging does not recreate earlier unrecorded calls.",
+      "es": "GetObject es un evento de datos. No encontrarlo en el historial de administración no demuestra ausencia de lecturas. Configura y prueba el registro de eventos de datos para los objetos previstos; activarlo ahora no reconstruye llamadas anteriores que no se grabaron.",
+      "id": "B12"
+    },
+    {
+      "lesson": 1,
+      "prompt": "During an incident, creating or changing some resources fails, while requests to an already provisioned application still succeed. Which explanation is consistent with the AWS model? Choose ONE.",
+      "options": [
+        "All control and data operations always share identical failure behavior.",
+        "Control plane degradation can coexist with working data plane operations, depending on the service and incident.",
+        "Successful application traffic proves every deployment API is healthy.",
+        "Failed provisioning proves all previously stored data has been lost."
+      ],
+      "answer": "B",
+      "en": "Control plane and data plane handle different operations and can have different dependencies. Existing traffic may continue during some control-plane incidents, but this observation does not guarantee that behavior for every service or future incident.",
+      "es": "Crear y configurar recursos pertenece al control plane; atender tráfico ya provisionado puede seguir otro camino. Según servicio e incidente, puede funcionar uno mientras se degrada el otro. No es una garantía universal ni permite deducir pérdida de datos o salud de todas las APIs.",
+      "id": "B13"
+    },
+    {
+      "lesson": 6,
+      "prompt": "A mistaken SQL deletion is replicated to another database copy. Infrastructure failover works, but the deleted rows are absent there too. Which design concern was missed? Choose ONE.",
+      "options": [
+        "The web tier needs more instances to recreate the deleted rows automatically.",
+        "Synchronous replication guarantees an older logical data state without backups.",
+        "Moving the replica into another account automatically reverses every SQL deletion.",
+        "Recoverable historical data and a tested restoration procedure are needed in addition to availability replicas."
+      ],
+      "answer": "D",
+      "en": "Replicas can propagate logical mistakes. Availability during infrastructure failure and recovery of an earlier data state are different requirements. Suitable backups or point-in-time recovery must be configured and tested.",
+      "es": "La réplica puede propagar un borrado válido aunque sea un error humano. Mantener disponibilidad ante un fallo de infraestructura no conserva por sí solo un estado lógico anterior. Necesitas copias o recuperación a un punto en el tiempo apropiadas y una restauración probada.",
+      "id": "B14"
+    }
+  ]
+}
