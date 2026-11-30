@@ -1,5 +1,6 @@
 ---
 title: "Criterios de arquitectura"
+study_block: fundamentos
 study_order: 6
 permalink: /fundamentos/06-criterios-de-arquitectura.html
 ---

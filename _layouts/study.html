@@ -40,7 +40,7 @@
       <div class="page-context">
         <div class="breadcrumb">
           <a href="{{ '/' | relative_url }}">Guía de estudio</a>
-          {% if page.url != '/' and page.url != '/index.html' %}<span aria-hidden="true">/</span><span>Fundamentos</span>{% endif %}
+          {% if page.url != '/' and page.url != '/index.html' %}<span aria-hidden="true">/</span>{% if page.study_block == 'almacenamiento' %}<a href="{{ '/almacenamiento/' | relative_url }}">S3 y almacenamiento</a>{% else %}<span>Fundamentos</span>{% endif %}{% endif %}
         </div>
         <span class="page-badge">{% if page.quiz_lessons or page.verification_round %}Práctica{% elsif page.study_order %}Lectura {{ page.study_order | prepend: '0' | slice: -2, 2 }}{% else %}AWS SAA{% endif %}</span>
       </div>

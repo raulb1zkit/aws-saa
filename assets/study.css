@@ -188,3 +188,12 @@ summary::-webkit-details-marker { display: none; }
 }
 .nav-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: .15rem .7rem .35rem; }
 .nav-pair a { justify-content: center; border: 1px solid var(--border); font-size: .78rem; padding: .45rem .5rem; }
+
+/* Each block has its own numbering and opens in its reading context. */
+.nav-section { margin-top: 1rem; }
+.nav-section > summary { display: flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .65rem .8rem; cursor: pointer; list-style: none; font-size: .73rem; font-weight: 750; color: var(--accent); }
+.nav-section > summary .nav-count { margin-left: auto; font-size: .65rem; font-weight: 500; white-space: nowrap; }
+.nav-section > summary::after { content: "+"; font-size: 1rem; font-weight: 400; }
+.nav-section[open] > summary::after { content: "−"; }
+.nav-section > summary:hover { background: #e9ede5; border-radius: .5rem; }
+.lesson-nav .block-index { font-size: .78rem; min-height: 2.75rem; margin-bottom: .2rem; }

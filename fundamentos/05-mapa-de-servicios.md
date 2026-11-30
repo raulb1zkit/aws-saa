@@ -1,5 +1,6 @@
 ---
 title: "Mapa de servicios"
+study_block: fundamentos
 study_order: 5
 permalink: /fundamentos/05-mapa-de-servicios.html
 ---

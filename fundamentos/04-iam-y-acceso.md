@@ -1,5 +1,6 @@
 ---
 title: "IAM y acceso"
+study_block: fundamentos
 study_order: 4
 permalink: /fundamentos/04-iam-y-acceso.html
 ---

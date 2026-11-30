@@ -1,5 +1,6 @@
 ---
 title: "Facturación y prácticas"
+study_block: fundamentos
 study_order: 7
 permalink: /fundamentos/07-costes-y-entornos.html
 ---
@@ -80,4 +81,4 @@ Para un primer ensayo de S3 basta subir un fichero ficticio dos veces con la mis
 
 [Comprobar este tema con el test 07](test-07.md) · [Todos los tests](tests.md)
 
-[Índice de estudio](../README.md) · [Lectura anterior](06-criterios-de-arquitectura.md)
+[Índice de estudio](../README.md) · [Lectura anterior](06-criterios-de-arquitectura.md) · [Siguiente bloque: S3 y almacenamiento](../almacenamiento/index.md)

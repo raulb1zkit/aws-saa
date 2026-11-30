@@ -1,5 +1,6 @@
 ---
 title: "Responsabilidad compartida"
+study_block: fundamentos
 study_order: 3
 permalink: /fundamentos/03-responsabilidad-compartida.html
 ---

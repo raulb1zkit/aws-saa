@@ -1,0 +1,10 @@
+<ol>
+  {% for lesson in include.lessons %}
+    <li>
+      <a href="{{ lesson.url | relative_url }}"{% if page.url == lesson.url %} aria-current="page"{% endif %}>
+        <span class="lesson-number" aria-hidden="true">{{ lesson.study_order | prepend: '0' | slice: -2, 2 }}</span>
+        <span>{{ lesson.title | escape }}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ol>

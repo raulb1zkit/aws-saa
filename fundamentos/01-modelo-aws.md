@@ -1,5 +1,6 @@
 ---
 title: "Cómo funciona AWS"
+study_block: fundamentos
 study_order: 1
 permalink: /fundamentos/01-modelo-aws.html
 ---

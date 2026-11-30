@@ -1,19 +1,21 @@
+{% assign ordered_lessons = site.pages | where_exp: 'lesson', 'lesson.study_order' | sort: 'study_order' %}
+{% assign storage_lessons = ordered_lessons | where: 'study_block', 'almacenamiento' %}
+{% assign fundamentals_lessons = ordered_lessons | where: 'study_block', 'fundamentos' %}
+{% assign in_storage = false %}
+{% if page.study_block == 'almacenamiento' or page.url == '/' or page.url == '/index.html' %}{% assign in_storage = true %}{% endif %}
 <nav class="lesson-nav" aria-label="Lecturas">
   <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Índice de estudio</a>
-  <p class="nav-label">Fundamentos <span class="nav-count">01 — 07</span></p>
-  <ol>
-    {% assign lessons = site.pages | where_exp: 'lesson', 'lesson.study_order' | sort: 'study_order' %}
-    {% for lesson in lessons %}
-      <li>
-        <a href="{{ lesson.url | relative_url }}"{% if page.url == lesson.url %} aria-current="page"{% endif %}>
-          <span class="lesson-number" aria-hidden="true">{{ lesson.study_order | prepend: '0' | slice: -2, 2 }}</span>
-          <span>{{ lesson.title | escape }}</span>
-        </a>
-      </li>
-    {% endfor %}
-  </ol>
+  <details class="nav-section"{% if in_storage %} open{% endif %}>
+    <summary>S3 y almacenamiento <span class="nav-count">01 — 07</span></summary>
+    <a class="block-index" href="{{ '/almacenamiento/' | relative_url }}"{% if page.url == '/almacenamiento/' %} aria-current="page"{% endif %}>Guía del bloque</a>
+    {% include study-lessons.html lessons=storage_lessons %}
+  </details>
+  <details class="nav-section"{% unless in_storage %} open{% endunless %}>
+    <summary>Fundamentos <span class="nav-count">01 — 07</span></summary>
+    {% include study-lessons.html lessons=fundamentals_lessons %}
+  </details>
   <div class="nav-divider" aria-hidden="true"></div>
-  <p class="nav-label">Ponlo en práctica</p>
+  <p class="nav-label">Práctica de Fundamentos</p>
   <a href="{{ '/fundamentos/tests.html' | relative_url }}"{% if page.url == '/fundamentos/tests.html' %} aria-current="page"{% endif %}>Tests por tema</a>
   <a href="{{ '/fundamentos/test-01-07.html' | relative_url }}"{% if page.url == '/fundamentos/test-01-07.html' %} aria-current="page"{% endif %}>Repaso completo 1–7</a>
   <a href="{{ '/fundamentos/verificacion.html' | relative_url }}"{% if page.url == '/fundamentos/verificacion.html' %} aria-current="page"{% endif %}>Verificación de fundamentos</a>

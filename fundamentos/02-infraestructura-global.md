@@ -1,5 +1,6 @@
 ---
 title: "Regiones, AZ y edge"
+study_block: fundamentos
 study_order: 2
 permalink: /fundamentos/02-infraestructura-global.html
 ---

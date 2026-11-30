@@ -6,6 +6,12 @@ permalink: /
 
 Preparación para el **SAA-C03 en inglés**, con el 18–24 de enero de 2027 como ventana provisional. El material está en español y conserva los términos que aparecen en el examen. El objetivo es poder elegir una arquitectura, justificarla y explicar qué riesgo, coste o trabajo operativo acepta esa elección.
 
+## Continúa con S3 y almacenamiento
+
+El siguiente bloque ya está disponible: **[S3 y almacenamiento](almacenamiento/index.md)**, con siete lecturas en español, términos técnicos en inglés, casos razonados y comprobaciones breves con explicación desplegable. Profundiza en objetos, permisos y cifrado, protección, clases, rendimiento, EBS/EFS/FSx y migración.
+
+**[Empezar por S3 objetos y consistencia](almacenamiento/01-s3-objetos-y-consistencia.md).** El índice del bloque indica el orden y los tiempos orientativos. Puedes seguir las lecturas sin crear recursos AWS.
+
 ## Empieza por Fundamentos de AWS
 
 [Verificación de Fundamentos A y B](fundamentos/verificacion.md): 28 preguntas nuevas para aplicar lo aprendido antes de pasar a S3 y almacenamiento. Haz los dos tests sin consultar soluciones y revisaremos tus respuestas y dudas.
